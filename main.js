@@ -1,0 +1,17 @@
+const express = require("express");
+const app = express();
+require("dotenv").config();
+
+const dns = require("dns");
+dns.setServers(["1.1.1.1", "8.8.8.8"]);
+
+const dbConnection = require("./config/dbConnection.config");
+const courseRoutes = require("./routes/course.route");
+
+app.use(express.json());
+app.use("/course", courseRoutes);
+
+dbConnection();
+app.listen(process.env.port, () => {
+    console.log(`Server up and running on ${process.env.port}`);
+});
